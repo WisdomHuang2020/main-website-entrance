@@ -17,6 +17,7 @@ import ProjectLedgerIcon from '../components/ProjectLedgerIcon'
 import WorkHoursIcon from '../components/WorkHoursIcon'
 import ConnectBusIcon from '../components/ConnectBusIcon'
 import OrgChartIcon from '../components/OrgChartIcon'
+import ComponentIcon from '../components/ComponentIcon'
 import raw from './sites.json'
 
 /**
@@ -69,6 +70,8 @@ export type SiteIconKey =
   | 'connect-bus'
   /** 组织架构树：根节点 + 横梁 + 两个下级（hr），见 components/OrgChartIcon.tsx */
   | 'org-chart'
+  /** 集成电路（component / 电子元件知识库，公开卡），见 components/ComponentIcon.tsx */
+  | 'component'
 
 export interface Site {
   /** 同时用作服务器 web 根目录名：/var/www/<id>（巡检脚本依赖此约定） */
@@ -221,6 +224,7 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
   'work-hours': WorkHoursIcon,
   'connect-bus': ConnectBusIcon,
   'org-chart': OrgChartIcon,
+  component: ComponentIcon,
 }
 
 /**
@@ -252,6 +256,22 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  *     日后子站补上哨兵即可直接生效，不必再改门户。**CI 只发 dist，nginx 改动须手工同步。**
  *  ③ 裸名 301 跳到 `www.english.power-knowledge.tech`（2026-11-10 实测）。
  *     卡片沿用裸名（29 字符，不会被 truncate），与 web-training 同构，点击多一跳。
+ *
+ * 2026-12-01 接入 component（电子元件知识库，component.power-knowledge.tech）。
+ * 无登录墙（首页 200），故进**公开清单第 10 位（末位，卡片序号 10）**，追加在 english 之后。
+ * 该站与其余公开站的不同点：
+ *  ① **版本无任何实时来源**：五个常见端点（/version.json、/api/health、/health、
+ *     /api/version、/version.txt）全部 404（返回自定义 404 页）；站点在香港机
+ *     47.82.96.119，`/var/www/component` 未确认，SSH 公钥被拒（Permission denied），
+ *     读不到哨兵。故 `version` 先填 0.1.0 占位，**属未经证实的值**，
+ *     拿到真实版本后必须手改，别把它当成可信快照。
+ *  ② `check-versions.mjs` 会把它列为「读不到哨兵」（与 english 同类，非 --strict 不影响退出码）。
+ *  ③ 裸名 301 跳到 www（实测），故 domain 写裸名、url 保留 www。
+ *  ④ accent #0f766e 取自站点 `--color-brand`（theme-vars.css 实测），
+ *     与 llc/control-mode/web-training/motor-lighting/english 同色 —— 公开卡本就用站群统一青绿，
+ *     这不构成撞色问题，别为「每卡一色」去改。
+ *  ⑤ 图标 C 集成电路：用户 2026-12-01 在 MOSFET / 肖特基 / 集成电路三候选中选定，
+ *     理由是站点是「元件库」而非单一器件专题。公开卡不加 iconSolid。
  */
 /** 全量清单（含内网）。sites.json 保持扁平数组 —— scripts/check-versions.mjs 直接按数组读。 */
 export const ALL_SITES = raw as unknown as Site[]

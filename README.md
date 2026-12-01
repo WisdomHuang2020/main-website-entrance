@@ -18,6 +18,7 @@
 | 07 | AHB 不对称半桥反激设计工具 | `ahb.power-knowledge.tech` | `#0d9488` |
 | 08 | 二轮车照明配光技术站 | `www.motor-lighting.power-knowledge.tech` | `#0f766e` |
 | 09 | 外贸英语 · 邮件英语学习站 | `english.power-knowledge.tech` | `#0f766e` |
+| 10 | 电子元件知识库（SiC 器件选型） | `component.power-knowledge.tech` | `#0f766e` |
 
 主色列取各站自己的品牌主色（`--color-brand` 或 `--color-primary`），即 `src/data/sites.json` 的 `accent`。
 **本节曾在 2026-10-31 校正过一次**：此前表格里 interleavedpfc / ahb / widget 三行写的是
@@ -25,6 +26,7 @@
 
 **2026-11-10 再校正一次**：表格此前只列 6 行，而 `sites.json` 实有 8 个公开站
 （control-mode 与 motor-lighting 于 11-02 / 11-09 接入后没回填表格）；本次接入 english 后一并对齐为 9 行。
+**2026-12-01 接入 component（电子元件知识库）后补为 10 行**，按排序约定追加在末位（序号 10）。
 现在表格带**序号列**：序号 = 卡片右上角幽灵数字 = 该站在 `SITES` 中的下标 + 1
 （渲染顺序就是数组顺序，中间无排序覆盖）。用序号讨论站点时以本表为准，
 避免「english 挪位后其余卡片整体前移一位」造成的口径歧义。
@@ -110,7 +112,7 @@
 
 这八个系统**需要账号与密码登录、不对公众开放**（未登录访问任一系统都会被拦到 `/login`），因此：
 
-- 首页「工具与学习站」只列上面 9 个公开站（`SITES`），内网站只在 `/internal` 这一层列（`INTERNAL_SITES`）；
+- 首页「工具与学习站」只列上面 10 个公开站（`SITES`），内网站只在 `/internal` 这一层列（`INTERNAL_SITES`）；
 - 首屏四条统计的口径限定为**公开站** —— 否则「使用门槛 0 项」会与内网系统的登录门禁自相矛盾；
 - `validation-test` / `psu-model` 走 `.deployed-version` 哨兵，`smartbin` / `pm` / `hr`
   走运行时健康接口，`connect` 走公网 `/version.json` 的跨机代理，六站都有门户
@@ -170,7 +172,7 @@
 
 ## 外贸英语学习站（2026-11-10 接入，第一入口第 9 张卡片 · 序号 09）
 
-`english.power-knowledge.tech` 是站群里第一个语言学习站，也是**唯一没有版本哨兵的公开站**。
+`english.power-knowledge.tech` 是站群里第一个语言学习站，也是**首个没有版本哨兵的公开站**（2026-12-01 接入的 component 同样没有哨兵，见下）。
 以下取值均为 2026-11-10 实测，不是推测：
 
 | 项 | 实测值 | 依据 |
@@ -289,7 +291,7 @@ npm run check:versions -- --host 43.142.148.37 --key ~/.ssh/pfc_ci   # 子站版
 
 ## 站群未读留言角标（`server/unread-aggregator/`）
 
-2026-11-07 起，首页 6 个**已接入留言板**的站点卡片在「该站有未读留言」时显示数字角标（公开站现为 9 个，其余 3 个未接留言板，不参与角标），
+2026-11-07 起，首页 6 个**已接入留言板**的站点卡片在「该站有未读留言」时显示数字角标（公开站现为 10 个；未接留言板的站点不参与角标，2026-12-01 新增的 component 是否接入尚未核实），
 **为 0 的站不显示 0**。数据链路与 `useLiveVersions` 同型：
 
 ```

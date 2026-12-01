@@ -145,6 +145,22 @@
     "version": "1.1.20"
   },
   {
+    "id": "component",
+    "name": "电子元件知识库",
+    "subtitle": "Electronic Components · Selection Guide",
+    "domain": "component.power-knowledge.tech",
+    "url": "https://www.component.power-knowledge.tech/",
+    "desc": "按器件系列建设的工程知识总站：首期碳化硅，覆盖 SiC MOSFET 与 SiC SBD 二极管的底层原理、关键参数、应用场景与选型指导。",
+    "tags": [
+      "碳化硅",
+      "器件选型",
+      "参数解读"
+    ],
+    "accent": "#0f766e",
+    "icon": "component",
+    "version": "0.1.0"
+  },
+  {
     "id": "pm",
     "name": "项目主数据管理系统",
     "subtitle": "Project Master Data · 项目台账",
