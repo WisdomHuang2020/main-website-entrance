@@ -260,17 +260,23 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  * 2026-12-01 接入 component（电子元件知识库，component.power-knowledge.tech）。
  * 无登录墙（首页 200），故进**公开清单第 10 位（末位，卡片序号 10）**，追加在 english 之后。
  * 该站与其余公开站的不同点：
- *  ① **版本无任何实时来源**：五个常见端点（/version.json、/api/health、/health、
- *     /api/version、/version.txt）全部 404（返回自定义 404 页）；站点在香港机
- *     47.82.96.119，`/var/www/component` 未确认，SSH 公钥被拒（Permission denied），
- *     读不到哨兵。故 `version` 先填 0.1.0 占位，**属未经证实的值**，
- *     拿到真实版本后必须手改，别把它当成可信快照。
- *  ② `check-versions.mjs` 会把它列为「读不到哨兵」（与 english 同类，非 --strict 不影响退出码）。
- *  ③ 裸名 301 跳到 www（实测），故 domain 写裸名、url 保留 www。
- *  ④ accent #0f766e 取自站点 `--color-brand`（theme-vars.css 实测），
+ *  ① 零构建静态站，源码在 Gitee，线上在香港机 47.82.96.119 的
+ *     /var/www/aliyun-wisdom/releases/<时间戳>，current 软链切换。站本身没有
+ *     .deployed-version 哨兵、没有健康接口：五个常见端点实测全部 404，
+ *     隐藏哨兵被子站 nginx 的 deny 规则回 403。SSH 须用 ~/.ssh/pm_hk
+ *     （wx-hk 在 ssh 配置里默认的 pfc_ci 已被拒）。
+ *  ② 首页页脚标记与 app-version 元素写的是两段式 0.26（2026-12-01 实测）。
+ *     用户 2026-12-01 指定门户口径为 0.0.26（major.0.minor）。wx-hk 上 cron
+ *     从 current 的 index.html 提取两段式，改写成三段式后写到 releases 之外的
+ *     /var/www/aliyun-wisdom/version.json，由子站 nginx alias 暴露 /version.json；
+ *     门户跨机代理读取，**子站发版无需改门户**，前端零改动。
+ *  ③ `check-versions.mjs` 仍会把它列为「读不到哨兵」（与 english 同类，非 --strict 不影响
+ *     退出码）—— 该脚本只认 .deployed-version，不读 version.json，属已知缺口。
+ *  ④ 裸名 301 跳到 www（实测），故 domain 写裸名、url 保留 www。
+ *  ⑤ accent #0f766e 取自站点 `--color-brand`（theme-vars.css 实测），
  *     与 llc/control-mode/web-training/motor-lighting/english 同色 —— 公开卡本就用站群统一青绿，
  *     这不构成撞色问题，别为「每卡一色」去改。
- *  ⑤ 图标 C 集成电路：用户 2026-12-01 在 MOSFET / 肖特基 / 集成电路三候选中选定，
+ *  ⑥ 图标 C 集成电路：用户 2026-12-01 在 MOSFET / 肖特基 / 集成电路三候选中选定，
  *     理由是站点是「元件库」而非单一器件专题。公开卡不加 iconSolid。
  */
 /** 全量清单（含内网）。sites.json 保持扁平数组 —— scripts/check-versions.mjs 直接按数组读。 */

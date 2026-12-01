@@ -115,9 +115,10 @@
 - 首页「工具与学习站」只列上面 10 个公开站（`SITES`），内网站只在 `/internal` 这一层列（`INTERNAL_SITES`）；
 - 首屏四条统计的口径限定为**公开站** —— 否则「使用门槛 0 项」会与内网系统的登录门禁自相矛盾；
 - `validation-test` / `psu-model` 走 `.deployed-version` 哨兵，`smartbin` / `pm` / `hr`
-  走运行时健康接口，`connect` 走公网 `/version.json` 的跨机代理，六站都有门户
+  走运行时健康接口，`connect` / `component` 走公网 `/version.json` 的跨机代理，八站都有门户
   `/api/version/<id>` 端点，卡片运行时读实时值；
-  只剩 `io` 与 `wh` 没有端点，显示 `sites.json` 静态值。
+  公开站里只剩 `english` 端点 404（哨兵未生成）、内网只剩 `io` 与 `wh` 没有端点，
+  三者显示 `sites.json` 静态值。
   ⚠️ `hr` 的端点（2026-11-21）代理到 `127.0.0.1:3500/api/health`，
   服务为 `hr-orgchart.service`。端口来自实测（`ss -ltnp` + `systemctl cat`），
   不要按序号猜 —— 同机 3000 是另一个应用，接错会把假版本送上卡片。
@@ -127,6 +128,12 @@
   该文件同时含 `sites.1wire.version`（1.1.7），但前端只认**顶层** `version`（1.0.3）；
   用户 2026-11-21 选定顶层口径，别再按「1wire 内容版本更准」擅自改 hook。
   盲区：1wire 子站单独发版时顶层号是否同步变化，无历史数据可证。
+  ⚠️ `component` 的端点（2026-12-01）代理到
+  `https://www.component.power-knowledge.tech/version.json`，同样是**跨机** HTTPS，
+  必须带 SNI 与 Host。该文件不是子站自己生成的：子站是零构建静态站、无哨兵，
+  由香港机 cron 从 `current/index.html` 的两段式 `app-version` 提取后写成三段式，
+  按用户指定口径 `0.26 → 0.0.26`（major.0.minor），文件放在 releases 之外跨发版持久。
+  `check-versions.mjs` 不认 version.json，仍报「读不到哨兵」，属已知告警。
   ⚠️ `wh` 暂不配端点是**有意的**：它的 `/api/health` 里 `version` 由
   `NEXT_PUBLIC_APP_VERSION` 提供，而该变量目前没在构建时注入，实测返回 `dev`；
   `useLiveVersions` 的正则只认三段式，`dev` 会被丢弃、静默退回静态值 ——
@@ -172,7 +179,7 @@
 
 ## 外贸英语学习站（2026-11-10 接入，第一入口第 9 张卡片 · 序号 09）
 
-`english.power-knowledge.tech` 是站群里第一个语言学习站，也是**首个没有版本哨兵的公开站**（2026-12-01 接入的 component 同样没有哨兵，见下）。
+`english.power-knowledge.tech` 是站群里第一个语言学习站，也是**首个没有版本哨兵的公开站**（2026-12-01 接入的 component 也没有子站哨兵，但已用 cron 生成的 version.json 接入实时端点，见下）。
 以下取值均为 2026-11-10 实测，不是推测：
 
 | 项 | 实测值 | 依据 |
@@ -218,6 +225,28 @@ web-training 2.4.2 / control-mode 1.4.3 / widget 2.3.1`；english 无哨兵，�
 这些值只是兜底：线上卡片版本由 `/api/version/<id>` 读服务器哨兵覆盖，端点失败时才用静态值，
 所以同步它们不会改变线上显示。`deploy/sites.yml` 的「最后核对」日期与内网表格的
 第 3 个系统 `io`（11-09 接入）、「其余五行」等旧计数也一并对齐。
+
+## 电子元件知识库（2026-12-01 接入，第一入口第 10 张卡片 · 序号 10）
+
+`component.power-knowledge.tech` 是零构建多文件静态站，源码在
+[Gitee](https://gitee.com/leojiang--2020/electronic-component)，线上由香港机 web-deploy
+按 `/var/www/aliyun-wisdom/releases/<时间戳>` 发版、`current` 软链切换（2026-12-01 实测）。
+接入时门户卡上是占位值 0.1.0，实测站点已是两段式 0.26（首页 11 处页脚标记与
+`app-version` 元素一致，日期 2026-12-01）。
+
+| 项 | 实测值 | 依据 |
+|---|---|---|
+| 域名方向 | 裸名 301 → `www.component.power-knowledge.tech` | `curl -I` 与 verify-site.mjs |
+| 版本端点 | 子站**没有**：`/version.json`、`/api/health`、`/health`、`/api/version`、`/version.txt`、`/changelog` 全 404；`/.deployed-version` 403（子站 deny 规则） | 2026-12-01 curl 实测 |
+| 主机 / SSH | `47.82.96.119`（wx-hk）；`~/.ssh/pm_hk` 可登录，ssh 配置默认的 `pfc_ci` 被拒 | 分别实测 |
+| 版本口径 | 用户指定 `0.26 → 0.0.26`（major.0.minor） | 2026-12-01 用户确认 |
+
+实时链路：香港机 cron 读 `current/index.html` 的 `app-version`，改写成三段式写到
+`/var/www/aliyun-wisdom/version.json`（**releases 之外**，换版不丢），子站 nginx 用
+`location = /version.json { alias ...; }` 暴露；门户 nginx 跨机代理到
+`/api/version/component`（带 SNI 与 Host），前端 `useLiveVersions` 零改动。
+子站发版后无需改门户；`sites.json` 的 0.0.26 只是端点故障时的兜底。
+`check-versions.mjs` 不认 version.json，仍会报「读不到哨兵」，属已知告警。
 
 ## 新增一个子站
 
