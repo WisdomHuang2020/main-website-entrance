@@ -79,7 +79,7 @@ journalctl -u entrance-analytics -n 20   # 随机密码会打印在这里
 链路（注意权限隔离，别想着让服务自己 SSH）：
 
 ```
-/usr/local/bin/station-online.py        # 在香港站，汇总 8091-8094 四个 /health
+/usr/local/bin/station-online.py        # 在阿里云新加坡站，汇总 8091-8094 四个 /health
 /usr/local/bin/pull-station-online.sh   # 在本机，root 执行，ssh 拉回来
 station-online-pull.{service,timer}     # 每 60 秒
         ↓ 写 /var/lib/entrance-analytics/online.json（www-data 可读）
@@ -89,8 +89,8 @@ entrance-analytics（www-data）           # 只读文件，不碰 SSH
 - 任何一站取不到数时 `online: null`，**该站**退回日志推算；整份快照超过 5 分钟未更新
   （timer 挂了）也整体退回，绝不把「采集失败」显示成「0 人在线」。
 - `total` 是**各站相加**，不跨站去重：口径是「占了多少在线位」，不是「去重后多少人」。
-- 只看主机（47.82.96.119）。从机 47.250.38.16 有自己的会话表，本机既没有它的日志
-  也没有它的密钥，数字不含它 —— 与 PV/UV 的覆盖面保持一致。
+- 只看阿里云新加坡站（47.250.38.16）。原香港机 47.82.96.119 已废弃停用，
+  2026-12-14 起日志与会话快照全部改从新机拉取。
 
 ## 已知限制
 
@@ -99,10 +99,10 @@ entrance-analytics（www-data）           # 只读文件，不碰 SSH
 - 日志按天轮转，跨天边界（00:00 前后）的请求归属以日志行内的时间戳为准，不受轮转影响。
 - 单次全量解析约几百毫秒，结果缓存 5 分钟；`?days=` 变化会绕过缓存重算。
 
-## 多台服务器的日志汇总（香港站）
+## 多台服务器的日志汇总（阿里云新加坡站）
 
-`io` / `magnetics` / `pm` / `skills` / `spice` / `xsk` / `zxj` 跑在香港那台
-（`47.82.96.119`，实例名 `aliyun-wisdom`），本机没有它们的日志。
+`io` / `magnetics` / `pm` / `skills` / `spice` / `xsk` / `zxj` 跑在阿里云新加坡机
+（`47.250.38.16`，实例名 `aliyun-sse`），本机没有它们的日志。
 
 **做法：主服务器主动拉过来，与本地日志合并统计**，不在那台另跑一套服务。
 

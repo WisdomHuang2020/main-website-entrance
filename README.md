@@ -238,7 +238,7 @@ web-training 2.4.2 / control-mode 1.4.3 / widget 2.3.1`；english 无哨兵，�
 |---|---|---|
 | 域名方向 | 裸名 301 → `www.component.power-knowledge.tech` | `curl -I` 与 verify-site.mjs |
 | 版本端点 | 子站**没有**：`/version.json`、`/api/health`、`/health`、`/api/version`、`/version.txt`、`/changelog` 全 404；`/.deployed-version` 403（子站 deny 规则） | 2026-12-01 curl 实测 |
-| 主机 / SSH | `47.82.96.119`（wx-hk）；`~/.ssh/pm_hk` 可登录，ssh 配置默认的 `pfc_ci` 被拒 | 分别实测 |
+| 主机 / SSH | `47.250.38.16`（aliyun-sse，原 47.82.96.119 已废弃）；`D:/AI-Using/Web/aliyun-key/SSE.pem` 可登录 | 2026-12-14 实测 |
 | 版本口径 | 用户指定 `0.26 → 0.0.26`（major.0.minor） | 2026-12-01 用户确认 |
 
 实时链路：香港机 cron 读 `current/index.html` 的 `app-version`，改写成三段式写到

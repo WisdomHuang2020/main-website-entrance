@@ -1,5 +1,5 @@
 #!/bin/bash
-# 从香港站（47.82.96.119）拉取各站 nginx 访问日志
+# 从阿里云新加坡站（47.250.38.16）拉取各站 nginx 访问日志
 #
 # 三个实测决定：
 #   ① 用 tar over ssh，不用 rsync —— rsync 在这条链路上会卡在 generator 阶段
@@ -9,8 +9,8 @@
 #   ③ 只取 *.access.log*，不取全局 access.log（未匹配 Host 的兜底日志，不归属任何站）。
 set -euo pipefail
 
-SRC_HOST="root@47.82.96.119"
-KEY="/root/.ssh/ymgd-io.pem"
+SRC_HOST="root@47.250.38.16"
+KEY="/root/.ssh/aliyun-sse.pem"
 DEST="/var/log/nginx-remote"
 
 mkdir -p "$DEST"

@@ -260,9 +260,10 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  * 2026-12-01 接入 component（电子元件知识库，component.power-knowledge.tech）。
  * 无登录墙（首页 200），故进**公开清单第 10 位（末位，卡片序号 10）**，追加在 english 之后。
  * 该站与其余公开站的不同点：
- *  ① 零构建静态站，源码在 Gitee，线上在香港机 47.82.96.119 的
+ *  ① 零构建静态站，源码在 Gitee，线上在阿里云新加坡机 47.250.38.16 的
  *     /var/www/aliyun-wisdom/releases/<时间戳>，current 软链切换。站本身没有
  *     .deployed-version 哨兵、没有健康接口：五个常见端点实测全部 404，
+ *     （原香港机 47.82.96.119 已废弃，2026-12-14 实测确认）
  *     隐藏哨兵被子站 nginx 的 deny 规则回 403。SSH 须用 ~/.ssh/pm_hk
  *     （wx-hk 在 ssh 配置里默认的 pfc_ci 已被拒）。
  *  ② 首页页脚标记与 app-version 元素写的是两段式 0.26（2026-12-01 实测）。

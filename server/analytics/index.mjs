@@ -36,7 +36,7 @@ import { createInterface } from 'node:readline'
 const PORT = Number(process.env.PORT || 8793)
 /**
  * 日志目录（可多个，逗号分隔）。
- * 第二个 /var/log/nginx-remote 是「香港站」(47.82.96.119) 的日志副本，
+ * 第二个 /var/log/nginx-remote 是「阿里云新加坡站」(47.250.38.16) 的日志副本，
  * 由 /usr/local/bin/sync-remote-logs.sh 定时拉取 —— 那台机器上跑着
  * io / magnetics / pm / skills / spice / xsk / zxj 七个站，本机没有它们的日志。
  */
@@ -56,7 +56,7 @@ const MAX_DAYS = 14 // 与 logrotate 的 rotate 14 对齐
  * 「当前在线」的时间窗（分钟）。
  *
  * 为什么取 10 而不是 5：
- *   香港站（47.82.96.119）的日志由 timer 每 10 分钟拉一次，本地看到的永远是
+ *   阿里云新加坡站（47.250.38.16）的日志由 timer 每 10 分钟拉一次，本地看到的永远是
  *   「最多 10 分钟前」的快照。窗口小于 10 分钟的话，那 7 个站的在线数会周期性
  *   掉到 0（两次同步之间日志里没有新记录），看起来像集体掉线。
  *   取 10 分钟对齐同步周期，代价是对本机站点略微放宽了"在线"的判定。
@@ -76,8 +76,8 @@ const TAIL_BYTES = 512 * 1024
 /**
  * 各站「会话在线数」快照。
  *
- * 由 /usr/local/bin/pull-station-online.sh（root，60 秒一次）从香港站
- * (47.82.96.119) 拉四个会话鉴权服务的 /health 写进来 —— 逐站字段为
+ * 由 /usr/local/bin/pull-station-online.sh（root，60 秒一次）从阿里云新加坡站
+ * (47.250.38.16) 拉四个会话鉴权服务的 /health 写进来 —— 逐站字段为
  * `{ online, max }`，online 是「最近 3 分钟有心跳的会话数」。
  *
  * 为什么是文件而不是本服务自己去 SSH：

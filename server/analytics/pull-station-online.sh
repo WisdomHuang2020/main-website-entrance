@@ -1,5 +1,5 @@
 #!/bin/bash
-# 从香港站（47.82.96.119）拉各站会话服务的实时在线数
+# 从阿里云新加坡站（47.250.38.16）拉各站会话服务的实时在线数
 #
 # 部署位置：本机 /usr/local/bin/pull-station-online.sh（root 执行）
 # 触发方式：station-online-pull.timer，每 60 秒一次
@@ -13,8 +13,8 @@
 #   /api/admin/online，服务端 15 秒缓存，快照 60 秒更新 —— 最坏 90 秒，仍达标。
 set -euo pipefail
 
-SRC_HOST="root@47.82.96.119"
-KEY="/root/.ssh/ymgd-io.pem"
+SRC_HOST="root@47.250.38.16"
+KEY="/root/.ssh/aliyun-sse.pem"
 DEST_DIR="/var/lib/entrance-analytics"
 DEST="$DEST_DIR/online.json"
 
