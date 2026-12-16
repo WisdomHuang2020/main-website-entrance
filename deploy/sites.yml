@@ -4,8 +4,8 @@
 #    部署时真正生效的值来自仓库的 LH_* secrets（见 .github/workflows/deploy-lighthouse.yml）。
 #    改站点前请先改这张表，再同步 secrets 与 nginx。
 #
-# 最后核对：2026-11-10（版本读自服务器 /var/www/<id>/.deployed-version；
-#   english 无哨兵，取站内页脚 v1.0.0；本次把 8 个已漂移的静态快照一并校准）
+# 最后核对：2026-12-16（版本对齐门户端点实测值：widget 2.4.23；
+#   component 无哨兵，由 cron 生成 version.json 取 0.0.29；english 取站内页脚）
 
 entrance:
   repo:    git@github.com:WisdomHuang2020/main-website-entrance.git
@@ -55,7 +55,7 @@ sites:
     repo:   git@github.com:WisdomHuang2020/widget.git
     domain: widget.power-knowledge.tech
     web_root: /var/www/widget
-    version: 2.3.1
+    version: 2.4.23
   - id: web-training
     repo:   git@github.com:WisdomHuang2020/web-training.git
     # 入口页与本站对外写法均为裸名（与其余各站一致）；但**实际服务域带 www**。

@@ -280,6 +280,11 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  *  ⑥ 图标 C 集成电路：用户 2026-12-01 在 MOSFET / 肖特基 / 集成电路三候选中选定，
  *     理由是站点是「元件库」而非单一器件专题。公开卡不加 iconSolid。
  */
+/**
+ * 2026-12-16 静态快照对齐：widget / component / pm / psu-model / smartbin / connect / hr
+ * 七站的 version 已同步到当日端点实测值。上面各段注释里出现的旧数字是**接入当时的历史实测**，
+ * 用来说明口径来源，不是当前值 —— 别拿它们回改 sites.json，也别当作漂移证据。
+ */
 /** 全量清单（含内网）。sites.json 保持扁平数组 —— scripts/check-versions.mjs 直接按数组读。 */
 export const ALL_SITES = raw as unknown as Site[]
 
