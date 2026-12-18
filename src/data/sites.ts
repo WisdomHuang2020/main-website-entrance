@@ -18,6 +18,7 @@ import WorkHoursIcon from '../components/WorkHoursIcon'
 import ConnectBusIcon from '../components/ConnectBusIcon'
 import OrgChartIcon from '../components/OrgChartIcon'
 import ComponentIcon from '../components/ComponentIcon'
+import BathTubIcon from '../components/BathTubIcon'
 import raw from './sites.json'
 
 /**
@@ -72,6 +73,8 @@ export type SiteIconKey =
   | 'org-chart'
   /** 集成电路（component / 电子元件知识库，公开卡），见 components/ComponentIcon.tsx */
   | 'component'
+  /** 浴盆曲线（reliability / RelLab 可靠性实验设计系统，内网卡），见 components/BathTubIcon.tsx */
+  | 'bath-tub'
 
 export interface Site {
   /** 同时用作服务器 web 根目录名：/var/www/<id>（巡检脚本依赖此约定） */
@@ -225,6 +228,7 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
   'connect-bus': ConnectBusIcon,
   'org-chart': OrgChartIcon,
   component: ComponentIcon,
+  'bath-tub': BathTubIcon,
 }
 
 /**
@@ -279,6 +283,19 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  *     这不构成撞色问题，别为「每卡一色」去改。
  *  ⑥ 图标 C 集成电路：用户 2026-12-01 在 MOSFET / 肖特基 / 集成电路三候选中选定，
  *     理由是站点是「元件库」而非单一器件专题。公开卡不加 iconSolid。
+ */
+/**
+ * 2026-12-18 追加：reliability（RelLab · 可靠性实验设计系统，reliability.power-knowledge.tech）。
+ *  用户指定「放第 8 个，原第 8 位调整到第 9 位」⇒ 07 hr / 08 reliability / 09 io，
+ *  io 顺延 09 仍压轴（内网共 9 条，正好 3 列 × 3 行）。
+ *  ① 首页 200、有登录墙；裸域 301 → www，故 domain 写裸名、url 保留 www。
+ *  ② 版本源：/api/health 返回 { ok, service: "relab-api", version, kernel, time }，
+ *     实测 0.10.0；relab-api.service 监听 127.0.0.1:3310（PORT=3310），门户已配
+ *     `= /api/version/reliability` → 同名回环代理，实时跟随。
+ *  ③ accent #6d28d9：站点品牌色 #0070c0 与 04 validation-test 撞色、其深色 #004b96 与 hr 撞色，
+ *     用户 2026-12-18 选定取未占用色 #6d28d9（紫），与相邻卡片一眼可分。
+ *  ④ 图标浴盆曲线（BathTubIcon）：用户 2026-12-18 在威布尔纸 / 浴盆曲线 / 加速应力三候选中选定 B。
+ *  ⑤ /internal 改为 lg 断点 3 列（用户要求「一排 3 个」）。
  */
 /**
  * 2026-12-16 静态快照对齐：widget / component / pm / psu-model / smartbin / connect / hr

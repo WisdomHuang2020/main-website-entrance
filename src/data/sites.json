@@ -284,6 +284,24 @@
     "internal": true
   },
   {
+    "id": "reliability",
+    "name": "RelLab · 可靠性实验设计系统",
+    "subtitle": "RelLab · Reliability Test Design",
+    "domain": "reliability.power-knowledge.tech",
+    "url": "https://www.reliability.power-knowledge.tech/",
+    "desc": "面向可靠性实验设计（DOE）的系统，覆盖试验条件、加速模型与寿命外推。需账号登录，仅团队内部使用。",
+    "tags": [
+      "可靠性",
+      "实验设计",
+      "加速模型"
+    ],
+    "accent": "#6d28d9",
+    "icon": "bath-tub",
+    "iconSolid": true,
+    "version": "0.10.0",
+    "internal": true
+  },
+  {
     "id": "io",
     "name": "IO · 团队内部站点入口",
     "subtitle": "Team Portal · One Login, All Internal Sites",

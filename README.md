@@ -61,8 +61,12 @@
 | 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **0.8.22** | `sites.json` 静态记录，取值口径为服务器 `/var/www/work-hours/app/package.json`（2026-11-25 核实 0.8.22，构建于 11-24 11:14）；运行时 `/api/health` 的 `version` 仍是 `dev`（构建未注入 `NEXT_PUBLIC_APP_VERSION`），故不配端点，人工维护 |
 | 照明通信与控制技术 | `connect.power-knowledge.tech` | `#0d9488` | **1.0.8** | 子站 `/version.json`（公开可读），门户跨机代理 `/api/version/connect` 实时读取顶层 `version`（2026-11-21 接入） |
 | 组织架构图工作台 | `hr.power-knowledge.tech` | `#004b96` | **2.34.1** | 子站运行时 `/api/health`（hr-orgchart.service，PORT=3500），门户 `/api/version/hr` 同源代理后实时读取（2026-11-21 接入） |
+| RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.10.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入，第 08 位） |
 | IO · 团队内部站点入口 | `io.wx-seastar.cn` | `#0e7490` | **1.0.1** | `sites.json` 静态记录；无哨兵、无端点，人工维护 |
 
+> **2026-12-18 新增 reliability（第 08 位）**：用户指定插在 hr 之后、io 之前，io 顺延 09 继续压轴；
+> 内网共 9 条，`/internal` 用户要求「一排 3 个」→ `lg:grid-cols-3` 3 列 × 3 行正好排满。
+> 图标浴盆曲线（用户三候选中选定 B）；端点 `/api/version/reliability` → `127.0.0.1:3310/api/health`。
 > **2026-12-16 静态快照对齐**：widget / component / pm / psu-model / smartbin / connect / hr 七站的
 > `sites.json` 静态值已同步到当日端点实测值；正式站始终显示实时值，静态值只在端点故障与 Pages 兜底时生效。
 > 表格此前只列 2 行，2026-11-10 补齐为 3 行；2026-11-11 接入 smartbin 补第 4 行，

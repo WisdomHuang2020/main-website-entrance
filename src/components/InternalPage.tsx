@@ -58,13 +58,11 @@ export default function InternalPage({ liveVersions }: { liveVersions: Record<st
         未登录时打开任一系统，都会被拦到登录页。
       </p>
 
-      {/* 内网系统 2026-11-11 起为 4 条 → 桌面 2 列 × 2 行，移动端 1 列；
-          2026-11-18 增至 5 条，保持 sm:grid-cols-2 → 桌面 2 列 × 3 行（末行 1 张），
-          2026-11-19 增至 6 条（wh 插在 pm 与 io 之间），2 列 × 3 行正好排满，
-          不再有孤卡；移动端仍 1 列。未改 3 列的原因：既有实测注释记录 820px
-          三列时标题已断成「…入口 / 口」两行，且 3 列 × 6 条同样排满、并无收益，
-          反而牺牲卡片宽度。排列沿革见 src/index.css 末尾。 */}
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
+      {/* 内网系统 2026-12-18 起 9 条（新增 reliability 插第 08，io 顺延 09 压轴）：
+          用户要求「一排 3 个」，3 列 × 3 行正好排满、无孤卡。
+          断点取 lg（1024px）：md 768 实测三列太挤（820px 下标题断成两行），
+          lg 以下退回 sm:grid-cols-2，移动端 1 列。排列沿革见 src/index.css 末尾。 */}
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {INTERNAL_SITES.map((site, i) => {
           const liveVer = liveVersions[site.id]
           return (
