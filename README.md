@@ -57,13 +57,16 @@
 | 项目主数据管理系统 | `pm.power-knowledge.tech` | `#4338ca` | **1.1.5** | 子站运行时 `/api/health`（pm.service，PORT=3300），门户 `/api/version/pm` 同源代理后实时读取（2026-11-18 20:17 补） |
 | 电源型号编码生成器 | `psu-model.power-knowledge.tech` | `#0f766e` | **2.6.0** | 服务器 `.deployed-version`，门户 `/api/version/psu-model` 实时读取（2026-11-11 实测） |
 | LED光色电平衡配比系统 | `smartbin.power-knowledge.tech` | `#2563eb` | **2.1.48** | 子站运行时 `/api/health`，门户 `/api/version/smartbin` 同源代理后实时读取（2026-11-11 19:10 实测）；静态快照同步为 2.1.48 供 Pages 兜底 |
+| RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.35.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入；2026-12-20 调整至第 04 位，静态快照同步 0.35.0） |
 | 评鉴测试报告系统 | `validation.power-knowledge.tech` | `#0070c0` | **1.23.1** | 服务器 `.deployed-version`，门户 `/api/version/validation-test` 实时读取（2026-11-11 实测） |
 | 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **0.8.22** | `sites.json` 静态记录，取值口径为服务器 `/var/www/work-hours/app/package.json`（2026-11-25 核实 0.8.22，构建于 11-24 11:14）；运行时 `/api/health` 的 `version` 仍是 `dev`（构建未注入 `NEXT_PUBLIC_APP_VERSION`），故不配端点，人工维护 |
 | 照明通信与控制技术 | `connect.power-knowledge.tech` | `#0d9488` | **1.0.8** | 子站 `/version.json`（公开可读），门户跨机代理 `/api/version/connect` 实时读取顶层 `version`（2026-11-21 接入） |
 | 组织架构图工作台 | `hr.power-knowledge.tech` | `#004b96` | **2.34.1** | 子站运行时 `/api/health`（hr-orgchart.service，PORT=3500），门户 `/api/version/hr` 同源代理后实时读取（2026-11-21 接入） |
-| RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.10.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入，第 08 位） |
 | IO · 团队内部站点入口 | `io.wx-seastar.cn` | `#0e7490` | **1.0.1** | `sites.json` 静态记录；无哨兵、无端点，人工维护 |
 
+> **2026-12-20 调整 reliability 至第 04 位**：用户要求「将 RelLab 放到第 04 位置，原来的依次排后面」；
+> 当前顺序为 01 pm / 02 psu-model / 03 smartbin / 04 reliability / 05 validation-test / 06 wh /
+> 07 connect / 08 hr / 09 io，io 继续压轴；静态版本快照同步 0.35.0。
 > **2026-12-18 新增 reliability（第 08 位）**：用户指定插在 hr 之后、io 之前，io 顺延 09 继续压轴；
 > 内网共 9 条，`/internal` 用户要求「一排 3 个」→ `lg:grid-cols-3` 3 列 × 3 行正好排满。
 > 图标浴盆曲线（用户三候选中选定 B）；端点 `/api/version/reliability` → `127.0.0.1:3310/api/health`。
@@ -72,17 +75,17 @@
 > 表格此前只列 2 行，2026-11-10 补齐为 3 行；2026-11-11 接入 smartbin 补第 4 行，
 > 2026-11-18 接入 pm 补第 5 行，2026-11-19 接入 wh 补第 6 行，2026-11-21 接入
 > connect 补第 7 行、接入 hr 补第 8 行。
-> 排序：2026-11-20 用户要求「01 和 04 对调」，故 **01 = 项目主数据管理系统、
-> 04 = 评鉴测试报告系统**，02 psu-model / 03 smartbin / 05 wh 不变；
-> 2026-11-21 connect 指定第 06 位、hr 指定插在 io 之前，**io 顺延第 08 继续压轴**
-> （2026-11-11 / 11-18 / 11-19 / 11-21 多次确认压轴）。
+> 排序沿革：2026-11-20 曾把 01/04 对调（当时 04 = 评鉴测试报告系统）；
+> 2026-11-21 connect 指定第 06 位、hr 插在 io 之前；2026-12-18 接入 reliability；
+> 2026-12-20 用户要求 reliability 放第 04 位，现行顺序以本节开头 2026-12-20 记录为准，
+> **io 继续压轴第 09 位**（2026-11-11 / 11-18 / 11-19 / 11-21 / 12-20 多次确认）。
 
 > ⚠️ **hr 的口径差异（2026-11-25 实测）**：服务器 `/var/www/hr/package.json` 写的是 `2.34.1`
 > （11-23 08:51 修改），但 `hr-orgchart.service` 自 **11-21 21:38** 起未重启，运行中进程上报的
 > 仍是 `2.34.0`。卡片显示的是**运行中的应用**版本，故 `sites.json` 记 `2.34.0`。
 > 服务已重启、端点实测 `2.34.1`，静态值于 2026-12-16 跟上——
 > 不要拿磁盘上的 `package.json` 覆盖运行值，卡片会显示一个实际没在跑的版本。
-> wh 按用户指定的**位置 05** 插在 04 与 io 之间，别因为最新上线就挪到 io 之后。
+> wh 按用户指定保留在 io 之前（2026-12-20 当前第 06 位），别因为上线时间把它挪到 io 之后。
 > 版本列的旧值（1.16.1 / 1.2.1）是 11-11 之前的静态快照，现已改走实时端点，一并校正。
 > `smartbin` 是 Next.js 站，没有自定义 `--color-primary`；登录页主色为 slate-900 `#0f172a`，
 > 实测在门户深色主题下卡片图标几乎不可辨（2026-11-11 截图确认），故 `accent` 取门户内网蓝

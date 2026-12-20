@@ -214,6 +214,24 @@
     "internal": true
   },
   {
+    "id": "reliability",
+    "name": "RelLab · 可靠性实验设计系统",
+    "subtitle": "RelLab · Reliability Test Design",
+    "domain": "reliability.power-knowledge.tech",
+    "url": "https://www.reliability.power-knowledge.tech/",
+    "desc": "面向照明灯具与 LED 驱动电源的可靠性实验设计与工程计算平台：覆盖加速寿命、寿命拟合、DOE、FMEA、热管理、安规 EMC、制造工艺与现场闭环等 107 类模型，支持记录落库与 Excel/PDF 导出。需账号登录，仅团队内部使用。",
+    "tags": [
+      "可靠性设计",
+      "107 类模型",
+      "报告导出"
+    ],
+    "accent": "#6d28d9",
+    "icon": "bath-tub",
+    "iconSolid": true,
+    "version": "0.35.0",
+    "internal": true
+  },
+  {
     "id": "validation-test",
     "name": "评鉴测试报告系统",
     "subtitle": "LED 灯具评鉴测试报告填报与生成",
@@ -281,24 +299,6 @@
     "icon": "org-chart",
     "iconSolid": true,
     "version": "2.34.1",
-    "internal": true
-  },
-  {
-    "id": "reliability",
-    "name": "RelLab · 可靠性实验设计系统",
-    "subtitle": "RelLab · Reliability Test Design",
-    "domain": "reliability.power-knowledge.tech",
-    "url": "https://www.reliability.power-knowledge.tech/",
-    "desc": "面向可靠性实验设计（DOE）的系统，覆盖试验条件、加速模型与寿命外推。需账号登录，仅团队内部使用。",
-    "tags": [
-      "可靠性",
-      "实验设计",
-      "加速模型"
-    ],
-    "accent": "#6d28d9",
-    "icon": "bath-tub",
-    "iconSolid": true,
-    "version": "0.10.0",
     "internal": true
   },
   {

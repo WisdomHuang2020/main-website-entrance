@@ -298,6 +298,13 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  *  ⑤ /internal 改为 lg 断点 3 列（用户要求「一排 3 个」）。
  */
 /**
+ * 2026-12-20 调整：用户要求把 reliability 放到 /internal 第 04 位，其余卡片依次后移。
+ *  当前顺序：01 pm / 02 psu-model / 03 smartbin / 04 reliability /
+ *            05 validation-test / 06 wh / 07 connect / 08 hr / 09 io（继续压轴）。
+ *  同日静态快照对齐 RelLab 线上版本 0.35.0，描述同步为 9 大专业域 + 通用方法共 107 类模型。
+ *  仅调整数组顺序与卡片静态快照，不改图标、accent 与实时版本端点。
+ */
+/**
  * 2026-12-16 静态快照对齐：widget / component / pm / psu-model / smartbin / connect / hr
  * 七站的 version 已同步到当日端点实测值。上面各段注释里出现的旧数字是**接入当时的历史实测**，
  * 用来说明口径来源，不是当前值 —— 别拿它们回改 sites.json，也别当作漂移证据。
