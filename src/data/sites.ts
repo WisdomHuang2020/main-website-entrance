@@ -309,6 +309,12 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  * 七站的 version 已同步到当日端点实测值。上面各段注释里出现的旧数字是**接入当时的历史实测**，
  * 用来说明口径来源，不是当前值 —— 别拿它们回改 sites.json，也别当作漂移证据。
  */
+/**
+ * 2026-12-21 全量对齐：widget 2.4.27 / english 1.15.3 / smartbin 2.1.52 /
+ * reliability 0.65.0 / wh 1.0.1。前四站取门户实时端点实测值；wh 无端点，
+ * 按服务器 /var/www/work-hours/app/package.json 口径。english 哨兵已生成，
+ * 不再是「无哨兵、走静态值」的公开站。上面各段注释里的旧数字仍为历史实测。
+ */
 /** 全量清单（含内网）。sites.json 保持扁平数组 —— scripts/check-versions.mjs 直接按数组读。 */
 export const ALL_SITES = raw as unknown as Site[]
 

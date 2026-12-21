@@ -56,17 +56,17 @@
 |---|---|---|---|---|
 | 项目主数据管理系统 | `pm.power-knowledge.tech` | `#4338ca` | **1.1.5** | 子站运行时 `/api/health`（pm.service，PORT=3300），门户 `/api/version/pm` 同源代理后实时读取（2026-11-18 20:17 补） |
 | 电源型号编码生成器 | `psu-model.power-knowledge.tech` | `#0f766e` | **2.6.0** | 服务器 `.deployed-version`，门户 `/api/version/psu-model` 实时读取（2026-11-11 实测） |
-| LED光色电平衡配比系统 | `smartbin.power-knowledge.tech` | `#2563eb` | **2.1.48** | 子站运行时 `/api/health`，门户 `/api/version/smartbin` 同源代理后实时读取（2026-11-11 19:10 实测）；静态快照同步为 2.1.48 供 Pages 兜底 |
-| RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.35.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入；2026-12-20 调整至第 04 位，静态快照同步 0.35.0） |
+| LED光色电平衡配比系统 | `smartbin.power-knowledge.tech` | `#2563eb` | **2.1.52** | 子站运行时 `/api/health`，门户 `/api/version/smartbin` 同源代理后实时读取（2026-11-11 19:10 接入）；2026-12-21 静态快照同步为 2.1.52 供 Pages 兜底 |
+| RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.65.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入；2026-12-20 调整至第 04 位；2026-12-21 静态快照同步 0.65.0） |
 | 评鉴测试报告系统 | `validation.power-knowledge.tech` | `#0070c0` | **1.23.1** | 服务器 `.deployed-version`，门户 `/api/version/validation-test` 实时读取（2026-11-11 实测） |
-| 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **0.8.22** | `sites.json` 静态记录，取值口径为服务器 `/var/www/work-hours/app/package.json`（2026-11-25 核实 0.8.22，构建于 11-24 11:14）；运行时 `/api/health` 的 `version` 仍是 `dev`（构建未注入 `NEXT_PUBLIC_APP_VERSION`），故不配端点，人工维护 |
+| 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **1.0.1** | `sites.json` 静态记录，取值口径为服务器 `/var/www/work-hours/app/package.json`（2026-12-21 实测 1.0.1；旧值 0.8.22 是 11-25 快照）；运行时 `/api/health` 的 `version` 仍是 `dev`（构建未注入 `NEXT_PUBLIC_APP_VERSION`），故不配端点，人工维护 |
 | 照明通信与控制技术 | `connect.power-knowledge.tech` | `#0d9488` | **1.0.8** | 子站 `/version.json`（公开可读），门户跨机代理 `/api/version/connect` 实时读取顶层 `version`（2026-11-21 接入） |
 | 组织架构图工作台 | `hr.power-knowledge.tech` | `#004b96` | **2.34.1** | 子站运行时 `/api/health`（hr-orgchart.service，PORT=3500），门户 `/api/version/hr` 同源代理后实时读取（2026-11-21 接入） |
 | IO · 团队内部站点入口 | `io.wx-seastar.cn` | `#0e7490` | **1.0.1** | `sites.json` 静态记录；无哨兵、无端点，人工维护 |
 
 > **2026-12-20 调整 reliability 至第 04 位**：用户要求「将 RelLab 放到第 04 位置，原来的依次排后面」；
 > 当前顺序为 01 pm / 02 psu-model / 03 smartbin / 04 reliability / 05 validation-test / 06 wh /
-> 07 connect / 08 hr / 09 io，io 继续压轴；静态版本快照同步 0.35.0。
+> 07 connect / 08 hr / 09 io，io 继续压轴；2026-12-21 静态版本快照同步 0.65.0。
 > **2026-12-18 新增 reliability（第 08 位）**：用户指定插在 hr 之后、io 之前，io 顺延 09 继续压轴；
 > 内网共 9 条，`/internal` 用户要求「一排 3 个」→ `lg:grid-cols-3` 3 列 × 3 行正好排满。
 > 图标浴盆曲线（用户三候选中选定 B）；端点 `/api/version/reliability` → `127.0.0.1:3310/api/health`。
@@ -123,11 +123,11 @@
 
 - 首页「工具与学习站」只列上面 10 个公开站（`SITES`），内网站只在 `/internal` 这一层列（`INTERNAL_SITES`）；
 - 首屏四条统计的口径限定为**公开站** —— 否则「使用门槛 0 项」会与内网系统的登录门禁自相矛盾；
-- `validation-test` / `psu-model` 走 `.deployed-version` 哨兵，`smartbin` / `pm` / `hr`
-  走运行时健康接口，`connect` / `component` 走公网 `/version.json` 的跨机代理，八站都有门户
-  `/api/version/<id>` 端点，卡片运行时读实时值；
-  公开站里只剩 `english` 端点 404（哨兵未生成）、内网只剩 `io` 与 `wh` 没有端点，
-  三者显示 `sites.json` 静态值。
+- `validation-test` / `psu-model` 走 `.deployed-version` 哨兵，`smartbin` / `pm` / `hr` / `reliability`
+  走运行时健康接口，`connect` / `component` 走公网 `/version.json` 的跨机代理，`english` 走哨兵；
+  以上站点都有门户 `/api/version/<id>` 端点，卡片运行时读实时值。
+  2026-12-21 实测公开站端点全部有值（english 哨兵已生成），内网只剩 `io` 与 `wh` 没有端点，
+  二者显示 `sites.json` 静态值。
   ⚠️ `hr` 的端点（2026-11-21）代理到 `127.0.0.1:3500/api/health`，
   服务为 `hr-orgchart.service`。端口来自实测（`ss -ltnp` + `systemctl cat`），
   不要按序号猜 —— 同机 3000 是另一个应用，接错会把假版本送上卡片。
@@ -189,8 +189,12 @@
 
 ## 外贸英语学习站（2026-11-10 接入，第一入口第 9 张卡片 · 序号 09）
 
-`english.power-knowledge.tech` 是站群里第一个语言学习站，也是**首个没有版本哨兵的公开站**（2026-12-01 接入的 component 也没有子站哨兵，但已用 cron 生成的 version.json 接入实时端点，见下）。
-以下取值均为 2026-11-10 实测，不是推测：
+`english.power-knowledge.tech` 是站群里第一个语言学习站。**2026-11-10 接入当时**它没有版本哨兵，
+是当时唯一走静态值的公开站；**2026-12-21 复查哨兵已存在**（`/var/www/english/.deployed-version` = `1.15.3`），
+门户 `/api/version/english` 返回实时值，`sites.json` 静态快照同日对齐为 1.15.3。
+component 仍无子站哨兵，但由 cron 生成 version.json 接入实时端点（见下）。
+
+2026-11-10 接入实测（历史记录，不是当前值）：
 
 | 项 | 实测值 | 依据 |
 |---|---|---|
@@ -198,18 +202,19 @@
 | 版本 | `1.0.0`（三段式、不带 `v`） | 站内页脚 `<span class="app-version">v1.0.0</span>` |
 | 主色 | `#0f766e` | 站内 `assets/css/theme-vars.css` 的 `--color-brand` / `--color-primary` |
 | web 根 | `/var/www/english` ⇒ `id = english` | 服务器只读实测 |
-| 版本哨兵 | **不存在** | 服务器 `/var/www/english/.deployed-version` 无；该站 `deploy/update.sh` 不写哨兵 |
+| 版本哨兵 | **当时不存在** | 服务器 `/var/www/english/.deployed-version` 当时无；`deploy/update.sh` 当时不写哨兵 |
 
-由此产生的三个后果，排查时别误判成故障：
+2026-12-21 复查：
 
-1. 卡片显示的是 `sites.json` 的**静态版本**。`useLiveVersions` 请求 `/api/version/english`
-   得 404（门户 nginx 已按惯例配好精确端点，但 alias 目标文件不存在），静默降级，不显示假版本号。
-2. `scripts/check-versions.mjs` 会把它列成「读不到哨兵」告警。非 `--strict` 时不影响退出码，
-   属**已知且预期**；与内网系统「显式跳过」的处理不同，别把两者混为一谈。
-3. 该站发新版后**必须手工**同步 `sites.json` 的 `version`，否则卡片挂过期号 —— 和内网系统同一缺口。
+| 项 | 当前值 | 依据 |
+|---|---|---|
+| 版本哨兵 | `1.15.3` | 服务器 `/var/www/english/.deployed-version` 实读 |
+| 门户端点 | `1.15.3` | `https://power-knowledge.tech/api/version/english` |
+| 静态快照 | `1.15.3` | `sites.json` 同日对齐，端点故障时才兜底 |
 
-若要纳入实时版本体系，须在 english 站的 CI / `deploy/update.sh` 写出三段式哨兵，
-并把 `deploy/nginx-entrance.conf` **手工**同步到服务器（本仓库 CI 只发 `dist`，不部署 nginx）。
+接入初期的三条后果（卡片走静态值、巡检报「读不到哨兵」、发版须手工同步）在哨兵补齐后已失效，
+仅作历史记录。排查时若再见到 english 显示旧号，先查哨兵与端点，不要沿用「该站没有哨兵」的旧结论。
+实时版本体系现已生效，无需再改 CI / nginx；只有端点 404 时才回查哨兵是否丢失。
 
 ## 2026-11-10 内容口径审阅（english 接入后的连带更新）
 
@@ -257,6 +262,23 @@ web-training 2.4.2 / control-mode 1.4.3 / widget 2.3.1`；english 无哨兵，�
 `/api/version/component`（带 SNI 与 Host），前端 `useLiveVersions` 零改动。
 子站发版后无需改门户；`sites.json` 的 0.0.29 只是端点故障时的兜底。
 `check-versions.mjs` 不认 version.json，仍会报「读不到哨兵」，属已知告警。
+
+## 2026-12-21 全量版本对齐
+
+门户 19 张卡逐一比对实时端点与 `sites.json` 静态快照，14 张一致、5 张漂移，本轮已对齐：
+
+| 站点 | 静态旧值 | 实测新值 | 版本源 |
+|---|---|---|---|
+| widget | 2.4.23 | **2.4.27** | `/var/www/widget/.deployed-version` |
+| english | 1.1.20 | **1.15.3** | `/var/www/english/.deployed-version`（哨兵已生成） |
+| smartbin | 2.1.48 | **2.1.52** | `127.0.0.1:3311/api/health` |
+| reliability | 0.35.0 | **0.65.0** | `127.0.0.1:3310/api/health`（kernel 0.25.0） |
+| wh | 0.8.22 | **1.0.1** | `/var/www/work-hours/app/package.json`（无端点，人工维护） |
+
+同步文件：`src/data/sites.json`、`deploy/sites.yml`（公开站 8 处过期值一并校准）、
+`README.md` 内网表格、`src/data/sites.ts` 变更注释。
+静态值只用于端点故障与 GitHub Pages 兜底，正式站仍显示实时值；
+`io` 继续无端点，静态 1.0.1 未变。
 
 ## 新增一个子站
 
