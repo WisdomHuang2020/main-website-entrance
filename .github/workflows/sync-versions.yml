@@ -1,0 +1,47 @@
+name: Sync site version snapshots
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-versions
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compare live endpoints and update snapshots
+        run: node scripts/sync-versions.mjs
+
+      - name: Open pull request when drift found
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'chore(versions): auto-sync site version snapshots'
+          branch: chore/auto-version-sync
+          delete-branch: true
+          title: 'chore(versions): 自动同步站点版本快照'
+          body: |
+            定时巡检发现子站版本与门户静态快照漂移，本 PR 自动对齐：
+
+            - `src/data/sites.json`
+            - `deploy/sites.yml`
+
+            数据来源为各站 `/api/version/<id>` 端点。合并后静态兜底值更新；
+            正式站原本就显示实时值，不受此 PR 影响。
+          add-paths: |
+            src/data/sites.json
+            deploy/sites.yml

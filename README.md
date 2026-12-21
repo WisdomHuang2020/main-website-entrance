@@ -59,10 +59,10 @@
 | LED光色电平衡配比系统 | `smartbin.power-knowledge.tech` | `#2563eb` | **2.1.52** | 子站运行时 `/api/health`，门户 `/api/version/smartbin` 同源代理后实时读取（2026-11-11 19:10 接入）；2026-12-21 静态快照同步为 2.1.52 供 Pages 兜底 |
 | RelLab · 可靠性实验设计系统 | `reliability.power-knowledge.tech` | `#6d28d9` | **0.65.0** | 子站运行时 `/api/health`（relab-api.service，PORT=3310），门户 `/api/version/reliability` 同源代理后实时读取（2026-12-18 接入；2026-12-20 调整至第 04 位；2026-12-21 静态快照同步 0.65.0） |
 | 评鉴测试报告系统 | `validation.power-knowledge.tech` | `#0070c0` | **1.23.1** | 服务器 `.deployed-version`，门户 `/api/version/validation-test` 实时读取（2026-11-11 实测） |
-| 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **1.0.1** | `sites.json` 静态记录，取值口径为服务器 `/var/www/work-hours/app/package.json`（2026-12-21 实测 1.0.1；旧值 0.8.22 是 11-25 快照）；运行时 `/api/health` 的 `version` 仍是 `dev`（构建未注入 `NEXT_PUBLIC_APP_VERSION`），故不配端点，人工维护 |
+| 研发工时统计分析 | `wh.power-knowledge.tech` | `#b45309` | **1.0.2** | 服务器 cron 从 `/var/www/work-hours/app/package.json` 生成 `version.json`，门户 `/api/version/wh` 同源读取（2026-12-21 接入；旧值 0.8.22 是 11-25 快照） |
 | 照明通信与控制技术 | `connect.power-knowledge.tech` | `#0d9488` | **1.0.8** | 子站 `/version.json`（公开可读），门户跨机代理 `/api/version/connect` 实时读取顶层 `version`（2026-11-21 接入） |
 | 组织架构图工作台 | `hr.power-knowledge.tech` | `#004b96` | **2.34.1** | 子站运行时 `/api/health`（hr-orgchart.service，PORT=3500），门户 `/api/version/hr` 同源代理后实时读取（2026-11-21 接入） |
-| IO · 团队内部站点入口 | `io.wx-seastar.cn` | `#0e7490` | **1.0.1** | `sites.json` 静态记录；无哨兵、无端点，人工维护 |
+| IO · 团队内部站点入口 | `io.wx-seastar.cn` | `#0e7490` | **1.0.1** | 子站 `sites.config.js` 的 `meta.version` 由 cron 写成 `version.json`，门户 `/api/version/io` 跨机代理读取（2026-12-21 接入） |
 
 > **2026-12-20 调整 reliability 至第 04 位**：用户要求「将 RelLab 放到第 04 位置，原来的依次排后面」；
 > 当前顺序为 01 pm / 02 psu-model / 03 smartbin / 04 reliability / 05 validation-test / 06 wh /
@@ -124,10 +124,9 @@
 - 首页「工具与学习站」只列上面 10 个公开站（`SITES`），内网站只在 `/internal` 这一层列（`INTERNAL_SITES`）；
 - 首屏四条统计的口径限定为**公开站** —— 否则「使用门槛 0 项」会与内网系统的登录门禁自相矛盾；
 - `validation-test` / `psu-model` 走 `.deployed-version` 哨兵，`smartbin` / `pm` / `hr` / `reliability`
-  走运行时健康接口，`connect` / `component` 走公网 `/version.json` 的跨机代理，`english` 走哨兵；
-  以上站点都有门户 `/api/version/<id>` 端点，卡片运行时读实时值。
-  2026-12-21 实测公开站端点全部有值（english 哨兵已生成），内网只剩 `io` 与 `wh` 没有端点，
-  二者显示 `sites.json` 静态值。
+  走运行时健康接口，`connect` / `component` / `io` 走公网 `/version.json` 的跨机代理，
+  `english` 走哨兵，`wh` 走本机 cron 生成的 `version.json`；
+  19 张卡全部有门户 `/api/version/<id>` 端点，卡片运行时读实时值，静态值只在端点故障与 Pages 兜底时生效。
   ⚠️ `hr` 的端点（2026-11-21）代理到 `127.0.0.1:3500/api/health`，
   服务为 `hr-orgchart.service`。端口来自实测（`ss -ltnp` + `systemctl cat`），
   不要按序号猜 —— 同机 3000 是另一个应用，接错会把假版本送上卡片。
@@ -144,11 +143,10 @@
   按用户指定口径 `0.26 → 0.0.26`（major.0.minor），文件放在 releases 之外跨发版持久。
   2026-12-14 旧香港机停用后 cron 已在新机重建，当前站点 v0.29 ⇒ 端点 0.0.29。
   `check-versions.mjs` 不认 version.json，仍报「读不到哨兵」，属已知告警。
-  ⚠️ `wh` 暂不配端点是**有意的**：它的 `/api/health` 里 `version` 由
-  `NEXT_PUBLIC_APP_VERSION` 提供，而该变量目前没在构建时注入，实测返回 `dev`；
-  `useLiveVersions` 的正则只认三段式，`dev` 会被丢弃、静默退回静态值 ——
-  配了也等于没配，反而让人误以为端点在工作。等子站把版本注进构建后再补
-  `proxy_pass http://127.0.0.1:3400/api/health`，前端零改动。
+  ⚠️ `wh` 的 `/api/health` 仍返回 `dev`（`NEXT_PUBLIC_APP_VERSION` 没在构建时注入），
+  但它**不再因此没有端点**：2026-12-21 起 cron 从服务器 `package.json` 生成
+  `/var/www/work-hours/version.json`，门户 `= /api/version/wh` 同源 alias 该文件。
+  不要改回代理 `/api/health` —— 那个值仍会被前端正则丢弃。
   `wh` 的 id 取域名前缀，**不等于**服务器目录名 `/var/www/work-hours`
   （systemd 服务 `work-hours`、PORT=3400）—— 内网站豁免 `/var/www/<id>` 约定。
   ⚠️ `pm` 的端点（2026-11-18 20:17 补）代理到 `127.0.0.1:3300/api/health`，
@@ -167,9 +165,9 @@
      把 `liveVersions` 传入 InternalPage。别再把这行改回静态值。
   `scripts/check-versions.mjs` 仍显式跳过**全部** internal 站点，不与公开站混在同一套漂移巡检里
   （跳过是为了不制造「未找到哨兵」的假告警，见该脚本注释）。
-  ⚠️ **`io` / `wh` 发新版后要手动改 `sites.json` 的 `version`** —— 没有自动同步，这是已知缺口；
-  `pm` 自 2026-11-18、`connect` 自 2026-11-21 起已接实时端点，不再需要手工同步
-  （静态值仅作兜底）。
+  ✅ 2026-12-21 起 19 张卡全部有实时端点，静态值由每小时的
+  `.github/workflows/sync-versions.yml` 自动比对并开 PR 回填 `sites.json` 与 `deploy/sites.yml`，
+  不再需要人工追号；只有 PR 未合并时静态兜底会短暂落后。
   ⚠️ 门户 nginx 的端点定义在本仓库 `deploy/nginx-entrance.conf`，但 **CI 只发 `dist`**，
      新增/修改端点必须手工同步到服务器，否则线上仍是 200 + HTML、前端静默降级到静态值。
 - 前三站的 `id` 等于服务器 web 根目录名（`/var/www/validation-test`、`/var/www/psu-model`、
@@ -273,12 +271,23 @@ web-training 2.4.2 / control-mode 1.4.3 / widget 2.3.1`；english 无哨兵，�
 | english | 1.1.20 | **1.15.3** | `/var/www/english/.deployed-version`（哨兵已生成） |
 | smartbin | 2.1.48 | **2.1.52** | `127.0.0.1:3311/api/health` |
 | reliability | 0.35.0 | **0.65.0** | `127.0.0.1:3310/api/health`（kernel 0.25.0） |
-| wh | 0.8.22 | **1.0.1** | `/var/www/work-hours/app/package.json`（无端点，人工维护） |
+| wh | 0.8.22 | **1.0.2** | cron 从 `package.json` 生成 `version.json` |
 
 同步文件：`src/data/sites.json`、`deploy/sites.yml`（公开站 8 处过期值一并校准）、
 `README.md` 内网表格、`src/data/sites.ts` 变更注释。
-静态值只用于端点故障与 GitHub Pages 兜底，正式站仍显示实时值；
-`io` 继续无端点，静态 1.0.1 未变。
+
+## 2026-12-21 消除漂移：全端点 + 自动回填
+
+漂移的根因是静态快照没有回写通道。本轮补齐最后两个端点并加上自动回填：
+
+- `wh`：cron 从 `/var/www/work-hours/app/package.json` 生成 `/var/www/work-hours/version.json`，
+  门户 `= /api/version/wh` 同源 alias；不再依赖返回 `dev` 的 `/api/health`。
+- `io`：在 `sites.config.js` 的 `meta` 增加 `version` 字段，cron 生成 `/var/www/io/version.json`，
+  门户 `/api/version/io` 跨机代理（同 connect / component）。
+- 19 张卡现在全部有实时端点；静态快照由每小时 workflow
+  `.github/workflows/sync-versions.yml` 比对并开 PR 回填 `sites.json` 与 `deploy/sites.yml`。
+
+静态值现在只用于端点故障与 GitHub Pages 兜底；PR 未合并前最多落后一个小时。
 
 ## 新增一个子站
 

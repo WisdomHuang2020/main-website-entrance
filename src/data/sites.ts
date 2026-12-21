@@ -311,9 +311,11 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  */
 /**
  * 2026-12-21 全量对齐：widget 2.4.27 / english 1.15.3 / smartbin 2.1.52 /
- * reliability 0.65.0 / wh 1.0.1。前四站取门户实时端点实测值；wh 无端点，
- * 按服务器 /var/www/work-hours/app/package.json 口径。english 哨兵已生成，
- * 不再是「无哨兵、走静态值」的公开站。上面各段注释里的旧数字仍为历史实测。
+ * reliability 0.65.0 / wh 1.0.2。同日补上 wh 与 io 的版本端点：
+ * wh 由 cron 从 package.json 生成 version.json，io 由 cron 从 sites.config.js
+ * 的 meta.version 生成 version.json；19 张卡全部有实时端点。
+ * 静态快照改由每小时 workflow 自动开 PR 回填，不再人工追号。
+ * 上面各段注释里的旧数字仍为历史实测。
  */
 /** 全量清单（含内网）。sites.json 保持扁平数组 —— scripts/check-versions.mjs 直接按数组读。 */
 export const ALL_SITES = raw as unknown as Site[]
