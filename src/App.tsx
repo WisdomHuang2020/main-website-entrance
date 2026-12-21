@@ -288,17 +288,21 @@ export default function App() {
                     需要账号与密码登录，不对公众开放，因此不列在下面的公开清单里。
                   </p>
 
-                  {/* 每行带副标题（取 sites.json 的 subtitle），是真实数据不是凑字数。
-                      字号跟着整体上移一档：列表标题 16px、副标题 14px，
-                      卡片被撑到与左卡同高后，右卡中部才不会显空。 */}
-                  <ul className="mt-6 space-y-5">
+                  {/* 2026-12-21 用户要求缩短右栏板块高度，选定「两列 + 保留副标题」。
+                      九条排两列 5 行（末行 1 条），中英文副标题全部保留；
+                      移动端仍单列。两列后字号不再上提一档（标题 14px / 副标题 12px），
+                      避免窄列里长站名（RelLab、照明通信与控制技术）换行。 */}
+                  <ul className="mt-5 grid grid-cols-1 gap-x-5 gap-y-3.5 sm:grid-cols-2">
                     {INTERNAL_SITES.map((s) => (
-                      <li key={s.id}>
-                        <div className="flex items-center gap-2.5 text-sm font-medium text-text-primary sm:text-base">
+                      <li key={s.id} className="min-w-0">
+                        <div className="flex items-center gap-2 text-sm leading-snug font-medium text-text-primary">
                           <span className="h-1 w-1 shrink-0 rounded-full bg-internal-light" aria-hidden="true" />
                           {s.name}
                         </div>
-                        <p className="mt-1.5 pl-[14px] text-[13px] leading-relaxed text-text-muted sm:text-sm">
+                        <p
+                          className="mt-1 truncate pl-[12px] text-[12px] leading-[1.45] text-text-muted"
+                          title={s.subtitle}
+                        >
                           {s.subtitle}
                         </p>
                       </li>
