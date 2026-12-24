@@ -219,7 +219,7 @@
     "subtitle": "RelLab · Reliability Test Design",
     "domain": "reliability.power-knowledge.tech",
     "url": "https://www.reliability.power-knowledge.tech/",
-    "desc": "面向照明灯具与 LED 驱动电源的可靠性实验设计与工程计算平台：按结构、材料、电气、光学、热管理、智能控制、安规 EMC、制造工艺、包装九大专业域，以及加速寿命、寿命拟合、退化分析、DOE、FMEA、系统可靠性（DMTBF / CMTBF / ALT 测试计划）、现场数据闭环、验证试验计划、最差情况分析、激活能 Ea 实验拟合等通用方法，共组织 144 类可靠性计算模型，支持记录落库与 Excel/PDF 导出；并配套学习路径（L1→L5 五级台阶 + 岗位路径）、术语词典（71 条白话解释 + 全站术语悬浮解释）、端到端案例一键载入、结果解读与典型值对照与公式三部读，降低上手门槛。需账号登录，仅团队内部使用。",
+    "desc": "面向照明灯具与 LED 驱动电源的可靠性实验设计与工程计算平台：覆盖九大专业域与常用可靠性方法，共 144 类计算模型，支持记录落库、Excel/PDF 导出，并提供学习路径与术语词典。需账号登录，仅团队内部使用。",
     "tags": [
       "可靠性设计",
       "144 类模型",
@@ -228,7 +228,7 @@
     "accent": "#6d28d9",
     "icon": "bath-tub",
     "iconSolid": true,
-    "version": "0.76.5",
+    "version": "0.76.14",
     "internal": true
   },
   {
