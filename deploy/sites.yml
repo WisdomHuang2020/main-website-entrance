@@ -56,7 +56,7 @@ sites:
     repo:   git@github.com:WisdomHuang2020/widget.git
     domain: widget.power-knowledge.tech
     web_root: /var/www/widget
-    version: 2.4.27
+    version: 2.4.28
   - id: web-training
     repo:   git@github.com:WisdomHuang2020/web-training.git
     # 入口页与本站对外写法均为裸名（与其余各站一致）；但**实际服务域带 www**。
@@ -88,4 +88,4 @@ sites:
     # 2026-11-10 接入时是纯静态 HTML、无 .deployed-version，静态值取自站内页脚 1.0.0；
     # 2026-12-21 复查 /var/www/english/.deployed-version 已存在（1.15.3），
     # 门户 /api/version/english 与 sites.json 静态快照均已对齐，端点故障时才用静态值兜底。
-    version: 1.15.3
+    version: 1.15.4
