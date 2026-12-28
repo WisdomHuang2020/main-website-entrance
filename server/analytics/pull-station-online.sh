@@ -1,5 +1,6 @@
 #!/bin/bash
-# 从阿里云新加坡站（47.250.38.16）拉各站会话服务的实时在线数
+# 从阿里云马来站（47.250.38.16，ap-southeast-3 吉隆坡；元数据实测 2026-12-28，
+# 此前误标「新加坡」）拉各站会话服务的实时在线数
 #
 # 部署位置：本机 /usr/local/bin/pull-station-online.sh（root 执行）
 # 触发方式：station-online-pull.timer，每 60 秒一次

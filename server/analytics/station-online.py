@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """汇总本机各站会话鉴权服务的实时在线数，输出单行 JSON。
 
-部署位置：阿里云新加坡站 47.250.38.16 的 /usr/local/bin/station-online.py
+部署位置：阿里云马来站 47.250.38.16 的 /usr/local/bin/station-online.py（ap-southeast-3 吉隆坡）
 
 给统计服务器（43.142.148.37）的 station-online-pull.timer 每 60 秒拉一次，
 最终供 power-knowledge.tech/admin 各站行尾的「● N 在线」使用。

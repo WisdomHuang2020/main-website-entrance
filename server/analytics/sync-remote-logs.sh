@@ -1,5 +1,5 @@
 #!/bin/bash
-# 从阿里云新加坡站（47.250.38.16）拉取各站 nginx 访问日志
+# 从阿里云马来站（47.250.38.16，ap-southeast-3 吉隆坡）拉取各站 nginx 访问日志
 #
 # 三个实测决定：
 #   ① 用 tar over ssh，不用 rsync —— rsync 在这条链路上会卡在 generator 阶段

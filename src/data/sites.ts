@@ -264,7 +264,8 @@ export const ICONS: Record<SiteIconKey, LucideIcon> = {
  * 2026-12-01 接入 component（电子元件知识库，component.power-knowledge.tech）。
  * 无登录墙（首页 200），故进**公开清单第 10 位（末位，卡片序号 10）**，追加在 english 之后。
  * 该站与其余公开站的不同点：
- *  ① 零构建静态站，源码在 Gitee，线上在阿里云新加坡机 47.250.38.16 的
+ *  ① 零构建静态站，源码在 Gitee，线上在阿里云马来机 47.250.38.16（ap-southeast-3
+ *     吉隆坡；2026-12-28 元数据实测，此前误标「新加坡」）的
  *     /var/www/aliyun-wisdom/releases/<时间戳>，current 软链切换。站本身没有
  *     .deployed-version 哨兵、没有健康接口：五个常见端点实测全部 404，
  *     （原香港机 47.82.96.119 已废弃，2026-12-14 实测确认）
