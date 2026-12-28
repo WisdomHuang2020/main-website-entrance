@@ -2,8 +2,9 @@
 /**
  * 站群未读留言聚合（只读）
  * ---------------------------------------------------------------------------
- * 目的：把 6 个公开站「status='new' 的留言条数」汇总成一份公开可读的 JSON，
+ * 目的：把 9 个公开站「status='new' 的留言条数」汇总成一份公开可读的 JSON，
  *       供入口门户 power-knowledge.tech 的站点卡片显示角标。
+ *       2026-12-28 起另并入 1 个内部站 connect 的未读数（远端快照源，见下）。
  *
  * 数据来自同一台机器上的两个 SQLite 库（实测 2026-11-07 线上均在线）：
  *   · /var/lib/feedback-api/data.db —— messages 表带 site 列，管 5 个站
@@ -24,11 +25,19 @@
  *   FEEDBACK_DB=/tmp/feedback.db WIDGET_DB=/tmp/widget.db OUT=/tmp/unread.json node index.mjs
  */
 import { DatabaseSync } from 'node:sqlite'
-import { mkdirSync, writeFileSync, renameSync, existsSync } from 'node:fs'
+import { mkdirSync, writeFileSync, renameSync, existsSync, readFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 const FEEDBACK_DB = process.env.FEEDBACK_DB || '/var/lib/feedback-api/data.db'
 const WIDGET_DB = process.env.WIDGET_DB || '/var/lib/widget-api/data.db'
+// connect（照明通信与控制技术，47.250.38.16 内部站）2026-12-28 接入：
+// 它的留言库不在本机，数据来自 connect-unread-pull.timer 每 60 秒从
+// connect 站公开计数端点（/api/feedback/unread，IP 白名单 43.142.148.37）拉来的快照。
+const CONNECT_UNREAD_FILE =
+  process.env.CONNECT_UNREAD_FILE || '/var/lib/entrance-unread/connect-unread.json'
+// 快照新鲜度容限：采集每 60 秒一轮，5 分钟内仍视为有效；
+// 超过就当作远端采集断了，本轮不并入 connect（前端角标随之隐藏）。
+const CONNECT_FRESH_MS = 5 * 60 * 1000
 const OUT = process.env.OUT || '/var/lib/entrance-unread/unread.json'
 
 /**
@@ -111,6 +120,38 @@ function main() {
     sources.push({ db: WIDGET_DB, sites: 1 })
   } finally {
     wd.close()
+  }
+
+  // connect 是**远端尽力而为源**，失败纪律与本地两库刻意不同：
+  // 本地库打不开 → 整体失败退出（同机同生命周期，挂了就是挂了）；
+  // 远端快照缺失 / 过期 / 结构不符 → 只跳过 connect，9 个本地站照常出数。
+  // 理由：跨机链路（公网 HTTP + 对端服务）的可用性天然低于本机文件，
+  // 不该让 connect 的抖动把本站角标全部拖成「聚合停摆」。
+  try {
+    const raw = readFileSync(CONNECT_UNREAD_FILE, 'utf8')
+    const snap = JSON.parse(raw)
+    const stamp =
+      typeof snap.generatedAt === 'string' ? Date.parse(snap.generatedAt) : NaN
+    const fresh = Number.isFinite(stamp) && Date.now() - stamp <= CONNECT_FRESH_MS
+    if (
+      fresh &&
+      snap.ok === true &&
+      snap.site === 'connect' &&
+      Number.isInteger(snap.unread) &&
+      snap.unread >= 0
+    ) {
+      counts.connect = snap.unread
+      sources.push({ db: 'connect-unread.json（47.250 快照）', sites: 1 })
+    } else {
+      console.error(
+        `[unread-aggregator] connect 快照不新鲜或结构不符，本轮跳过（generatedAt=${snap.generatedAt ?? '-'}）`,
+      )
+    }
+  } catch (err) {
+    // 快照不存在 / 坏 JSON：跳过 connect，不算聚合失败。
+    console.error(
+      `[unread-aggregator] connect 快照不可读，本轮跳过 connect：${err?.message || err}`,
+    )
   }
 
   const total = Object.values(counts).reduce((a, b) => a + b, 0)

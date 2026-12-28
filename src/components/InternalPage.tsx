@@ -22,7 +22,20 @@ import { INTERNAL_SITES } from '../data/sites'
  * 实测证据：当日 16:47 smartbin 哨兵发到 0.3.0，线上 /internal 仍显示 0.2.2。
  * 现在由 App 把 liveVersions 传进来，三站与公开站一样走「实时优先、静态兜底」。
  */
-export default function InternalPage({ liveVersions }: { liveVersions: Record<string, string> }) {
+/**
+ * 2026-12-28（版本 1.8.63）：接入 connect（照明通信与控制技术）的未读留言角标。
+ * unread 由 App 的 useUnread 传入（数据源 /api/unread，connect 部分来自 47.250 快照，
+ * 见 server/unread-aggregator/README.md §2.1）；SiteCard 只在 >0 时渲染角标。
+ * 首页的「团队内部系统」区块是纯文字列表、不走 SiteCard，故首页无角标 ——
+ * 服务端（connect 仓 auth_server.py）注释里写的数据源就是「/internal 的 connect 卡片」。
+ */
+export default function InternalPage({
+  liveVersions,
+  unread = {},
+}: {
+  liveVersions: Record<string, string>
+  unread?: Record<string, number>
+}) {
   return (
     <div className="shell px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
       {/* 「返回入口」已移到**页头导航**（2026-11-07）：页头是吸顶的，比页面内链接始终可见；
@@ -72,6 +85,7 @@ export default function InternalPage({ liveVersions }: { liveVersions: Record<st
               index={i + 1}
               version={liveVer ?? site.version}
               live={!!liveVer}
+              unread={unread[site.id] ?? 0}
             />
           )
         })}

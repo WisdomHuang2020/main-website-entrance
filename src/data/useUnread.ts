@@ -32,7 +32,13 @@ export function useUnread(): Record<string, number> {
   useEffect(() => {
     let cancelled = false
     let lastOk = 0
-    const allowed = new Set(SITES.map((s) => s.id))
+    // 角标白名单：全部公开站 + connect（显式点名）。
+    // 2026-12-28 接入 connect（照明通信与控制技术）：它是 internal 站，不在 SITES 里，
+    // 但其未读数已由 server/unread-aggregator 从 47.250 快照并入 /api/unread，
+    // /internal 页的 connect 卡片要显示角标 —— 用户 2026-12-28 拍板的显式例外。
+    // 刻意不用「!internal」判断：以后再给哪个内部站开角标，必须到这里点名，
+    // 防止「顺手全开」把没有计数来源的内部站也卷进来。
+    const allowed = new Set([...SITES.map((s) => s.id), 'connect'])
 
     async function load() {
       try {

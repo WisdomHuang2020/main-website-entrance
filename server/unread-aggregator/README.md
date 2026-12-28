@@ -34,6 +34,29 @@ widget-api   /var/lib/widget-api/data.db  ┘   (每 60s)      /var/lib/      (=
 | 单元 | `unread-aggregator.service`（oneshot）+ `.timer`（60s）|
 | nginx | `entrance` vhost 的 `location = /api/unread` |
 
+### 2.1 connect（内部站，2026-12-28 接入）
+
+connect（照明通信与控制技术，`connect.power-knowledge.tech`，47.250.38.16）的留言库
+不在本机 —— 三子站（1-wire / DALI / DMX512）共用 47.250 上的
+`/var/lib/wd-auth/1wire/feedback.db`，其「已读」语义也不是 status 列而是服务端全局游标
+`last_read_id`（见 connect 仓 infra README「未读计数」节，2026-12-28 实装）。
+
+对接方式是**快照接力**，不是直连：
+
+```
+connect 站公开计数端点（IP 白名单 43.142.148.37）
+  └─ pull-connect-unread.timer（43.142，root，60s）curl 拉取 + 校验 + 盖 generatedAt
+       └─ /var/lib/entrance-unread/connect-unread.json
+            └─ 本聚合器每轮读取，新鲜（≤5 分钟）才并入 sites.connect
+```
+
+- 快照由 `/usr/local/bin/pull-connect-unread.sh` 产出（connect-unread-pull.service/.timer）；
+- 聚合器把它当**远端尽力而为源**：缺失 / 过期 / 坏结构只跳过 connect 并记日志，
+  **不**触发整体失败 —— 跨机链路的可用性不该绑架 9 个本地站（见「失败纪律」表）。
+- 前端侧 `useUnread` 的白名单显式加了 `connect`（内部站不进角标白名单是默认，
+  这里是用户 2026-12-28 拍板的显式例外）；角标只出现在 `/internal` 页 connect 卡片
+  （首页内网区块是纯文字列表，无卡片无角标）。
+
 产物格式（`sites` 固定含 6 个 id，为 0 也保留 —— **由前端决定不渲染 0**）：
 
 ```json
@@ -68,6 +91,7 @@ widget-api   /var/lib/widget-api/data.db  ┘   (每 60s)      /var/lib/      (=
 |---|---|
 | 任一库不存在 / 打不开 / 查询失败 | **不覆盖旧产物**，写错误日志，进程退出码 1 |
 | 库里出现清单外的 `site` | 直接报错退出（防止「有未读却不显示」这种最难发现的形态）|
+| connect 快照缺失 / 过期（>5 分钟）/ 结构不符 | **只跳过 connect**，本地 9 站照常出数，退出码 0（远端尽力而为，不绑架本站）|
 | 聚合停摆超过 10 分钟 | 前端校验 `generatedAt` 新鲜度失败 → **静默隐藏全部角标**，不显示陈旧数字 |
 | `/api/unread` 404 / 返回 HTML / 网络失败 | 前端静默降级（本地 dev、GitHub Pages 兜底通道都会走这里）|
 
