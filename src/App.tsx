@@ -372,14 +372,13 @@ export default function App() {
             </span>
           </div>
 
-          {/* 6 列网格，跨度按站点数自适应：
-              数量 % 3 === 2 时（如 5 站）首 3 张各占 2 列、末 2 张各占 3 列，
-              否则末行会空出一格、看着像"少了一个"；
-              数量能被 3 整除时全部各占 2 列、每 3 张一行 —— 2026-10-31 加入 web-training
-              后为 6 站（两行），2026-11-10 加入 english 后为 9 站（三行），都命中这条分支。 */}
+          {/* 6 列网格，全部卡片统一各占 2 列（每行 3 张），不做末行拉伸补位：
+              历史：曾按站点数自适应 —— 数量 % 3 === 2 时末 2 张拉成 3 列宽排满末行。
+              2026-12-31 接入第 11 站（mag-integ）后用户明确要求「第 10/11 张卡片
+              大小不要变，末行留一个空格就是了」，故移除拉伸分支、固定 col-span-2。
+              现为 11 站：4 行 = 3+3+3+2，末行第 3 格留空。 */}
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-6">
             {SITES.map((site, i) => {
-              const isWideTail = SITES.length % 3 === 2 && i >= SITES.length - 2
               const liveVer = liveVersions[site.id]
               return (
                 <SiteCard
@@ -389,7 +388,7 @@ export default function App() {
                   version={liveVer ?? site.version}
                   live={!!liveVer}
                   unread={unread[site.id] ?? 0}
-                  className={isWideTail ? 'xl:col-span-3' : 'xl:col-span-2'}
+                  className="xl:col-span-2"
                 />
               )
             })}
