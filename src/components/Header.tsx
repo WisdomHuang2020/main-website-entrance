@@ -51,10 +51,10 @@ export default function Header() {
           {internal ? (
             <a
               href="./"
-              className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-text-secondary transition-colors hover:bg-surface-elevated hover:text-text-primary sm:px-4"
+              className="return-home-btn inline-flex items-center gap-1.5 whitespace-nowrap"
             >
-              <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.8} aria-hidden="true" />
-              返回总入口
+              <ArrowLeft className="relative z-10 h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span className="relative z-10">返回总入口</span>
             </a>
           ) : (
             SECTION_LINKS.map((item) => (
