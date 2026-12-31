@@ -126,22 +126,28 @@
     transform: translate(2px, -2px);
   }
 
-  /* 内网页「返回总入口」按钮（2026-12-31 用户选定 A「琥珀流光实心」）。
-     固定暖金渐变而非主题变量：这是内网页唯一返回路径，在 8 套主题下都要保持同一醒目度；
-     白字 + 金底对比度稳定，斜向扫光与底色缓慢流动制造「闪亮」感。 */
+  /* 内网页「返回总入口」按钮（2026-12-31：先选 A 琥珀流光，后改选方案 2「主题色实心」）。
+     跟随 --color-brand-dark 而非写死琥珀：与主入口眉标（--color-brand-light）同属主题色系，
+     8 套主题下自动同步；深端再混 12% 黑，保证白字在全部主题下对比度 ≥ 4.77:1
+     （navy-tech / forest 的 --color-brand 太亮，直接用会掉到 2.85 / 2.34:1）。
+     斜向扫光与底色缓慢流动保留，制造「闪亮」感。 */
   .return-home-btn {
+    --btn-base: var(--color-brand-dark);
+    --btn-deep: color-mix(in srgb, var(--color-brand-dark) 88%, #000);
     position: relative;
     overflow: hidden;
     padding: 10px 18px;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid color-mix(in srgb, var(--color-brand-light) 45%, transparent);
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
     line-height: 1;
-    background: linear-gradient(120deg, #f59e0b 0%, #d97706 52%, #f59e0b 100%);
+    background: linear-gradient(120deg, var(--btn-base) 0%, var(--btn-deep) 52%, var(--btn-base) 100%);
     background-size: 200% 100%;
-    box-shadow: 0 6px 20px -6px rgba(217, 119, 6, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    box-shadow:
+      0 6px 20px -6px color-mix(in srgb, var(--color-brand) 65%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-brand-light) 55%, transparent);
     animation: return-home-bg 5s ease-in-out infinite;
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
@@ -162,7 +168,9 @@
   }
   .return-home-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 26px -6px rgba(217, 119, 6, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 10px 26px -6px color-mix(in srgb, var(--color-brand) 80%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-brand-light) 65%, transparent);
   }
   .return-home-btn:hover svg {
     transform: translateX(-2px);
