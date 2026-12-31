@@ -161,6 +161,23 @@
     "version": "0.0.29"
   },
   {
+    "id": "mag-integ",
+    "name": "磁集成 LLC 变压器设计工具",
+    "subtitle": "Magnetics-Integrated LLC Transformer Designer",
+    "domain": "mag-integ.power-knowledge.tech",
+    "url": "https://mag-integ.power-knowledge.tech/",
+    "desc": "LLC 设计工具的磁件侧补充（不重复电路设计）：谐振电感 Lr 的磁路分配、磁集成方案选型、气隙与漏感设计、磁件特性曲线与磁路模型公式，并可导出磁件设计报告。",
+    "tags": [
+      "磁路分配",
+      "气隙与漏感",
+      "方案选型",
+      "报告导出"
+    ],
+    "accent": "#0f766e",
+    "icon": "waves",
+    "version": "1.1.0"
+  },
+  {
     "id": "pm",
     "name": "项目主数据管理系统",
     "subtitle": "Project Master Data · 项目台账",

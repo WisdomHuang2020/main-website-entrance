@@ -19,6 +19,7 @@
 | 08 | 二轮车照明配光技术站 | `www.motor-lighting.power-knowledge.tech` | `#0f766e` |
 | 09 | 外贸英语 · 邮件英语学习站 | `english.power-knowledge.tech` | `#0f766e` |
 | 10 | 电子元件知识库（SiC 器件选型） | `component.power-knowledge.tech` | `#0f766e` |
+| 11 | 磁集成 LLC 变压器设计工具 | `mag-integ.power-knowledge.tech` | `#0f766e` |
 
 主色列取各站自己的品牌主色（`--color-brand` 或 `--color-primary`），即 `src/data/sites.json` 的 `accent`。
 **本节曾在 2026-10-31 校正过一次**：此前表格里 interleavedpfc / ahb / widget 三行写的是
@@ -27,6 +28,7 @@
 **2026-11-10 再校正一次**：表格此前只列 6 行，而 `sites.json` 实有 8 个公开站
 （control-mode 与 motor-lighting 于 11-02 / 11-09 接入后没回填表格）；本次接入 english 后一并对齐为 9 行。
 **2026-12-01 接入 component（电子元件知识库）后补为 10 行**，按排序约定追加在末位（序号 10）。
+**2026-12-31 接入 mag-integ（磁集成 LLC 变压器设计工具）后补为 11 行**，按排序约定追加在末位（序号 11）。
 现在表格带**序号列**：序号 = 卡片右上角幽灵数字 = 该站在 `SITES` 中的下标 + 1
 （渲染顺序就是数组顺序，中间无排序覆盖）。用序号讨论站点时以本表为准，
 避免「english 挪位后其余卡片整体前移一位」造成的口径歧义。
